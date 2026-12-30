@@ -27,6 +27,20 @@ Run `python3 analysis.py` from the repository directory. The [script](analysis.p
 | Polo | 150 | 20 | 200 | 22 |
 | Jacket | 50 | 50 | 200 | 48 |
 
-## Production decision
+## Which garment should get the next three hours of sewing time?
 
-Before shifting more production time to jackets, I’d compare contribution margin per sewing hour across all three products. A jacket brings in more revenue per unit, but it may also require more fabric and labor. The sales data alone cannot establish profitability.
+**Polos contribute $90 in three hours, compared with $72 for jackets or T-shirts.** A jacket earns twice the contribution of a polo per unit, but takes 2.5 times as long to sew.
+
+| Garment | Price (USD) | Variable cost (USD) | Minutes per unit | Units in 180 min | Contribution (USD) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Polo | 22 | 13 | 18 | 10 | 90 |
+| Jacket | 48 | 30 | 45 | 4 | 72 |
+| T-shirt | 11 | 7 | 10 | 18 | 72 |
+
+Run `python3 sewing_margin.py` from the repository root. The [script](sewing_margin.py) uses current selling prices and synthetic costs and sewing times. Multiply the hourly rates by three to reproduce the table. Each batch fits exactly into 180 minutes.
+
+### When would jackets catch up?
+
+Change the jacket entry in `INPUTS` from `(30, 45)` to `(30, 36)` and rerun the script. A 20% cut in sewing time allows five jackets in three hours. At $18 each in contribution, they match the $90 from ten polos.
+
+This comparison assumes enough demand, no setup time and sewing as the only production constraint. Contribution covers fixed costs before it becomes profit.
